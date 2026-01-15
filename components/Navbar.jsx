@@ -1,25 +1,34 @@
-import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 export default function Navbar() {
+  const router = useRouter();
+
   return (
     <nav className="navbar">
-      <motion.div
-        className="navbar-logo"
-        whileHover={{ scale: 1.05 }}
-      >
-        <h1>The Cycle</h1>
-      </motion.div>
-      <motion.div
-        className="navbar-links"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-      >
-        <a href="#product">Le Produit</a>
-        <a href="#social-proof">Preuve Sociale</a>
-        <a href="#contact">Contact</a>
-      </motion.div>
+      <div className="navbar-content">
+        <Link href="/" className="navbar-logo">
+          <h1>THE CYCLE</h1>
+        </Link>
+
+        <div className="navbar-links">
+          <Link href="/about" className={router.pathname === '/about' ? 'active' : ''}>
+            Notre Mission
+          </Link>
+          <Link href="/composition" className={router.pathname === '/composition' ? 'active' : ''}>
+            Composition
+          </Link>
+          <Link href="/contact" className={router.pathname === '/contact' ? 'active' : ''}>
+            Contact
+          </Link>
+        </div>
+
+        <div className="navbar-actions">
+          <Link href="/order" className="nav-cta">
+            Commander
+          </Link>
+        </div>
+      </div>
     </nav>
   );
 }
-

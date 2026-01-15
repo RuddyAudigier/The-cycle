@@ -1,12 +1,10 @@
+import styles from './Footer.module.css';
+
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-content">
-        <p>© 2026 The Cycle. Tous droits réservés.</p>
-        <div className="footer-links">
-          <a href="/mentions-legales">Mentions Légales</a>
-          <a href="/confidentialite">Confidentialité</a>
-        </div>
+    <footer className={styles.footer}>
+      <div className="container">
+        <p>&copy; 2026 The Routine. Tous droits réservés.</p>
       </div>
     </footer>
   );

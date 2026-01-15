@@ -1,0 +1,255 @@
+/* CycleBar.module.css - Minimalist Icon Only Version */
+
+.cycleExperience {
+    position: relative;
+    padding: 6rem 0;
+    overflow: hidden;
+    background: #ffffff;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+}
+
+.mainLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    width: 100%;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* === LEFT COLUMN: Icon Visual Only === */
+.visualCol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 400px;
+}
+
+/* We removed the .cycleContainer with rings. 
+   Now using a direct container for the large icons. */
+.iconStage {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* === ICON ANIMATIONS === */
+
+/* 1. IMMUNITY: Shield */
+.shieldContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shieldCore {
+    width: 120px;
+    /* Larger */
+    height: 120px;
+    background: #FFD700;
+    border-radius: 50%;
+    /* Keeping explicit shape for shadow, mask handles the shield look if needed, or we just use the emoji/icon cleanly */
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    z-index: 2;
+}
+
+.shieldPulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 3px solid #FFD700;
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* 2. FOCUS: Target */
+.focusContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.focusCore {
+    width: 20px;
+    height: 20px;
+    background: #FF4500;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.6);
+}
+
+.focusRing {
+    position: absolute;
+    border: 3px solid #FF7F50;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.focusCrosshair {
+    position: absolute;
+    background: #FF7F50;
+    opacity: 0.4;
+}
+
+/* 3. SLEEP: Moon + Zzz */
+.sleepContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.moon {
+    width: 100px;
+    height: 100px;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: -20px 10px 0 0 #6A5ACD;
+    /* Crescent */
+    transform: rotate(-15deg);
+}
+
+.zzzText {
+    position: absolute;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    color: #6A5ACD;
+    opacity: 0;
+}
+
+
+/* === RIGHT COLUMN: Content (Unchanged mostly) === */
+.contentCol {
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sectionTitle {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+    color: #1a1a1a;
+}
+
+.titleHighlight {
+    display: block;
+    color: #666;
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.detailCard {
+    background: white;
+    border-radius: 20px;
+    padding: 0;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.productBadge {
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: #f0f0f0;
+}
+
+.productTitle {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    margin: 0 0 1rem 0;
+    line-height: 1.1;
+}
+
+.productDesc {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    opacity: 0.9;
+}
+
+.progressContainer {
+    width: 100%;
+    height: 2px;
+    background: #eee;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.progressBar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #1a1a1a;
+    transition: width 0.1s linear;
+}
+
+@media (max-width: 900px) {
+    .mainLayout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+        padding: 3rem 2rem;
+    }
+
+    .visualCol {
+        height: 300px;
+    }
+
+    .iconStage {
+        width: 200px;
+        height: 200px;
+    }
+
+    .contentCol {
+        padding-left: 0;
+    }
+
+    .cardHeader {
+        justify-content: center;
+    }
+
+    .sectionTitle {
+        font-size: 2.5rem;
+    }
+}
